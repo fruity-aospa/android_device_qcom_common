@@ -62,8 +62,15 @@ endif
 
 # Kernel
 ifeq (,$(filter 4.14 4.19, $(TARGET_KERNEL_VERSION)))
+ifneq ($(TARGET_INIT_SKIP_VENDOR_SCRIPTS),true)
 PRODUCT_COPY_FILES += \
     $(call find-copy-subdir-files,*,$(QCOM_COMMON_PATH)/vendor/init/$(TARGET_BOARD_PLATFORM),$(TARGET_COPY_OUT_VENDOR))
+else
+ifneq ($(wildcard $(QCOM_COMMON_PATH)/vendor/init/$(TARGET_BOARD_PLATFORM)/etc),)
+PRODUCT_COPY_FILES += \
+    $(call find-copy-subdir-files,*,$(QCOM_COMMON_PATH)/vendor/init/$(TARGET_BOARD_PLATFORM)/etc,$(TARGET_COPY_OUT_VENDOR)/etc)
+endif
+endif
 
 PRODUCT_PACKAGES += \
     init.qti.kernel.rc \
