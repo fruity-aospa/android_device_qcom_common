@@ -8,7 +8,9 @@
 -include hardware/qcom/display/config/display-product.mk
 
 # Include QTI AIDL Lights HAL
+ifneq ($(TARGET_EXCLUDES_QTI_LIGHTS),true)
 -include vendor/qcom/opensource/lights/lights-vendor-product.mk
+endif
 
 # Permissions
 PRODUCT_COPY_FILES += \
