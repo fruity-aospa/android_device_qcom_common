@@ -81,6 +81,7 @@ ________________________________________________________________________________
                 <Prop Name="ro.vendor.at_library" Value="libqti-at.so" />
                 <Prop Name="vendor.perf.performancemode.support" Value="true" Target="volcano" />
                 <Prop Name="vendor.perf.topAppRenderThreadBoost.enable" Value="false" Target="volcano" />
+                <Prop Name="vendor.perf.expensive_rendering" Value="1" Target="volcano"/>
                 <Prop Name="vendor.perf.phr.enable" Value="1" Target="volcano"/>
                 <Prop Name="vendor.perf.phr.hr_min_rate" Value="0.5" Target="volcano"/>
                 <Prop Name="vendor.perf.pfar2.enable" Value="1" Target="volcano"/>

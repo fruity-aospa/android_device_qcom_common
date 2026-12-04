@@ -406,6 +406,11 @@
             Id="0x00001090" Enable="true" Timeout="1000" Target="volcano"
             Resources="0x40800100, 1344, 0x42804000, 0" />
 
+        <!-- Expensive rendering (GPU composition with blur): GPU min_clock_mhz -->
+        <Config
+            Id="0x000010A5" Enable="true" Timeout="5000" Target="volcano"
+            Resources="0x42830000, 510" />
+
     <!--Performance mode-->
         <!-- UCLAMP_BOOST -->
         <!-- SCHED_WINDOW_TICKS_UPDATE -->
