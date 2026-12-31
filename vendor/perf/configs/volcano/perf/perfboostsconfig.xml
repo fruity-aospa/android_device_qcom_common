@@ -422,7 +422,6 @@
         <!-- LPM_BIAS_HYST resource opcode, value-->
         <!-- DISABLE_PASR, value-->
         <!-- SCHED_MIN_TASK_UTIL_FOR_UCLAMP, value-->
-        <!-- LLCC resource opcode, value-->
         <!-- MPCTLV3_SCHED_FMAX_CAP_BIG resource opcode, value-->
         <!-- MPCTLV3_SCHED_FMAX_CAP_LITTLE resource opcode, value-->
         <!-- MPCTLV3_SCHED_FMAX_CAP_PRIME resource opcode, value-->
@@ -433,7 +432,7 @@
         <Config
             Id="0x00001091" Enable="true" Target="volcano"
             Resources="0x40CAC000, 20, 0x40CA4000, 2, 0x40800000, 1785, 0x40800100, 800, 0x40800200, 1670,
-                       0x40C74000, 0xF0, 0x40408000, 0x63, 0x42C1C000, 1, 0x40CFC000, 0, 0x4348C000,0x71C50,
+                       0x40C74000, 0xF0, 0x40408000, 0x63, 0x42C1C000, 1, 0x40CFC000, 0,
                        0X43C1C000, 0x7FFFFFFF, 0X43C1C100, 0x7FFFFFFF, 0X43C1C200, 0x7FFFFFFF,
                        0X43C20000, 0x7FFFFFFF" />
 
