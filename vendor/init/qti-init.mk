@@ -49,6 +49,9 @@ PRODUCT_PACKAGES += \
     qca6234-service.sh \
     ueventd.qcom.rc
 
+# The qti-testscripts SELinux domain is only defined on debug builds.
+PRODUCT_PACKAGES_DEBUG += init.qcom.testscripts.rc
+
 # Charger
 ifeq ($(TARGET_USE_HIDL_QTI_HEALTH),true)
 PRODUCT_COPY_FILES += \
