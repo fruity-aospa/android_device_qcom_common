@@ -5,3 +5,28 @@
 
 soong_namespace {
 }
+
+// Some Volcano kernels omit UFS clock scaling. Keep the other launch and MTP
+// votes and mark the storage resource unsupported for direct perflock calls.
+genrule {
+    name: "volcano_perf_no_storage_scaling_gen",
+    srcs: [
+        "configs/volcano/perf/perfboostsconfig.xml",
+        "configs/volcano/perf/targetresourceconfigs.xml",
+    ],
+    out: [
+        "perfboostsconfig.xml",
+        "targetresourceconfigs.xml",
+    ],
+    cmd: "sed '/STORAGE CLK SCALING resource/d; s/0x42C10000, 0x1, //; s/, 0x42C10000, 0x1\"/\"/' " +
+        "$(location configs/volcano/perf/perfboostsconfig.xml) > $(genDir)/perfboostsconfig.xml && " +
+        "sed '/<PerfResources>/a\\        <Config MajorValue=\"0xB\" MinorValue=\"0x4\" Supported=\"no\" />' " +
+        "$(location configs/volcano/perf/targetresourceconfigs.xml) > $(genDir)/targetresourceconfigs.xml",
+}
+
+prebuilt_etc {
+    name: "volcano_perf_no_storage_scaling",
+    vendor: true,
+    relative_install_path: "perf",
+    srcs: [":volcano_perf_no_storage_scaling_gen"],
+}

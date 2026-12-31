@@ -16,9 +16,16 @@ else
     TARGET_PERF_DIR := $(TARGET_BOARD_PLATFORM)
 endif
 
+qti_perf_target_files := $(call find-copy-subdir-files,*,$(QCOM_COMMON_PATH)/vendor/perf/configs/$(TARGET_PERF_DIR),$(TARGET_COPY_OUT_VENDOR)/etc)
+ifeq ($(TARGET_PERF_DIR):$(TARGET_PERF_NO_STORAGE_SCALING),volcano:true)
+qti_perf_target_files := $(filter-out %:$(TARGET_COPY_OUT_VENDOR)/etc/perf/perfboostsconfig.xml \
+    %:$(TARGET_COPY_OUT_VENDOR)/etc/perf/targetresourceconfigs.xml,$(qti_perf_target_files))
+PRODUCT_PACKAGES += volcano_perf_no_storage_scaling
+endif
+
 PRODUCT_COPY_FILES += \
     $(call find-copy-subdir-files,*,$(QCOM_COMMON_PATH)/vendor/perf/configs/common,$(TARGET_COPY_OUT_VENDOR)/etc) \
-    $(call find-copy-subdir-files,*,$(QCOM_COMMON_PATH)/vendor/perf/configs/$(TARGET_PERF_DIR),$(TARGET_COPY_OUT_VENDOR)/etc)
+    $(qti_perf_target_files)
 
 # Disable the poweropt service for <5.4 platforms.
 ifneq (,$(filter 4.14 4.19, $(TARGET_KERNEL_VERSION)))
